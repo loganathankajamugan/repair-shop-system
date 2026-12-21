@@ -1,6 +1,3 @@
--- Repair Shop Management System: database schema (SQLite)
--- Rule: parent tables come before the tables that point to them.
-
 -- ==================== 1. Customers and devices ====================
 
 CREATE TABLE IF NOT EXISTS customers (
