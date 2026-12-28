@@ -2,7 +2,7 @@ from PySide6.QtWidgets import (
     QAbstractItemView, QLabel, QLineEdit, QTableWidget, QTableWidgetItem,
     QVBoxLayout, QWidget,QHeaderView, QPushButton, QHBoxLayout
 )
-from data.customers import list_customers, search_customers
+from data.customers import list_customers, search_customers,get_customer
 from ui.customer_dialog import CustomerDialog
 class CustomersView(QWidget):
     def __init__(self):
@@ -44,7 +44,17 @@ class CustomersView(QWidget):
         self.setLayout(layout)
 
         self.load_customers()
+        
+        self.table.cellDoubleClicked.connect(self.open_edit_dialog)
 
+    def open_edit_dialog(self, row, column):
+        customer_id = int(self.table.item(row, 0).text())
+        customer = get_customer(customer_id)
+        if customer is None:
+            return
+        dialog = CustomerDialog(self, customer)
+        if dialog.exec():
+            self.load_customers()
     def load_customers(self):
         text = self.search_box.text().strip()
         customers = search_customers(text) if text else list_customers()
