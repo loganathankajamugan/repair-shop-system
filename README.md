@@ -4,6 +4,7 @@ A desktop app for laptop, mobile and electronics repair shops, built with Python
 
 ![Customer list](docs/screenshots/customers.png)
 ![Edit customer](docs/screenshots/edit-form.png)
+![Edit customer](docs/screenshots/add-customer.png)
 
 ## Features
 - Customer list with search
