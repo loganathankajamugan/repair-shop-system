@@ -15,6 +15,8 @@ def _clean_customer_input(full_name, phone):
 def add_customer(full_name, phone, email=None, address=None):
     """Save a new customer and return the new id."""
     full_name, phone = _clean_customer_input(full_name, phone)
+    email = (email or "").strip() or None        # an empty box is saved as NULL, not as empty text
+    address = (address or "").strip() or None
     conn = get_connection()
     try:
         cursor = conn.execute(
@@ -62,6 +64,8 @@ def search_customers(text):
 def update_customer(customer_id, full_name, phone, email=None, address=None):
     """Change a customer. Returns True if a row was changed, False if the id does not exist."""
     full_name, phone = _clean_customer_input(full_name, phone)
+    email = (email or "").strip() or None
+    address = (address or "").strip() or None
     conn = get_connection()
     try:
         cursor = conn.execute(

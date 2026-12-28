@@ -1,0 +1,49 @@
+from PySide6.QtWidgets import (
+    QDialog, QFormLayout, QHBoxLayout, QLineEdit, QMessageBox, QPushButton, QVBoxLayout,
+)
+from data.customers import add_customer
+
+
+class CustomerDialog(QDialog):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle("Add customer")
+
+        self.name_input = QLineEdit()
+        self.phone_input = QLineEdit()
+        self.email_input = QLineEdit()
+        self.address_input = QLineEdit()
+
+        form = QFormLayout()
+        form.addRow("Name *", self.name_input)
+        form.addRow("Phone *", self.phone_input)
+        form.addRow("Email", self.email_input)
+        form.addRow("Address", self.address_input)
+
+        save_button = QPushButton("Save")
+        cancel_button = QPushButton("Cancel")
+        save_button.clicked.connect(self.save)
+        cancel_button.clicked.connect(self.reject)
+
+        buttons = QHBoxLayout()
+        buttons.addStretch()
+        buttons.addWidget(cancel_button)
+        buttons.addWidget(save_button)
+
+        layout = QVBoxLayout()
+        layout.addLayout(form)
+        layout.addLayout(buttons)
+        self.setLayout(layout)
+
+    def save(self):
+        try:
+            add_customer(
+                self.name_input.text(),
+                self.phone_input.text(),
+                self.email_input.text(),
+                self.address_input.text(),
+            )
+        except ValueError as error:
+            QMessageBox.warning(self, "Cannot save", str(error))
+            return
+        self.accept()
